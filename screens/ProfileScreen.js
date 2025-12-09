@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { View, Text, StyleSheet, Pressable, useWindowDimensions } from 'react-native';
 import { useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, SPACING, RADII, FONTS } from '../theme';
@@ -6,6 +6,9 @@ import { COLORS, SPACING, RADII, FONTS } from '../theme';
 export default function ProfileScreen() {
   const [theme, setTheme] = useState('light');
   const currentTheme = COLORS[theme];
+  
+  const { width } = useWindowDimensions();
+  const isLargeScreen = width > 500;
 
   const toggleTheme = () => {
     setTheme(theme === 'light' ? 'dark' : 'light');
@@ -14,15 +17,18 @@ export default function ProfileScreen() {
   return (
     <View style={[styles.container, { backgroundColor: currentTheme.bg }]}>
       <Pressable onPress={toggleTheme} style={styles.themeToggle}>
-        <Ionicons
-          name={theme === 'light' ? 'moon' : 'sunny'}
-          size={28}
-          color={currentTheme.text}
-        />
+        <Ionicons name={theme === 'light' ? 'moon' : 'sunny'} size={28} color={currentTheme.text} />
       </Pressable>
 
-      <View style={[styles.card, { backgroundColor: currentTheme.card }]}>
-        <Ionicons name="person-circle-outline" size={80} color={currentTheme.text} />
+      <View style={[
+        styles.card,
+        { 
+          backgroundColor: currentTheme.card,
+          width: isLargeScreen ? '60%' : '85%',
+          padding: isLargeScreen ? SPACING.xl : SPACING.lg
+        }
+      ]}>
+        <Ionicons name="person-circle-outline" size={isLargeScreen ? 100 : 80} color={currentTheme.text} />
         <Text style={[styles.name, { color: currentTheme.text }]}>Ahmet Yılmaz</Text>
         <Text style={[styles.role, { color: currentTheme.text }]}>Mobil Geliştirici</Text>
 
@@ -45,7 +51,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   themeToggle: { position: 'absolute', top: 50, right: 20, padding: SPACING.sm, zIndex: 1 },
   card: {
-    width: '85%', borderRadius: RADII.md, alignItems: 'center', padding: SPACING.lg,
+    borderRadius: RADII.md, alignItems: 'center',
     shadowColor: '#000', shadowOpacity: 0.15, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 6,
   },
   name: { fontFamily: FONTS.bold, fontSize: 24, marginTop: SPACING.md },
