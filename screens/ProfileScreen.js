@@ -29,7 +29,7 @@ export default function ProfileScreen() {
         }
       ]}>
         <Ionicons name="person-circle-outline" size={isLargeScreen ? 100 : 80} color={currentTheme.text} />
-        <Text style={[styles.name, { color: currentTheme.text }]}>Ahmet Yılmaz</Text>
+        <Text style={[styles.name, { color: currentTheme.text }]}>Eda Nur Sezgin</Text>
         <Text style={[styles.role, { color: currentTheme.text }]}>Mobil Geliştirici</Text>
 
         <Pressable
